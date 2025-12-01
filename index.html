@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SteadyStep Lending Form</title>
+  <style>
+    body {
+      font-family: 'Helvetica', Arial, sans-serif;
+      background: url('https://i.ibb.co/YT2D5fgk/your-currency.png') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-color: rgba(247, 247, 247, 0.8);
+      background-blend-mode: lighten;
+      padding: 20px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    h2, h3 {
+      color: #2E86AB;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #2E86AB, #3AA7D0);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #3AA7D0, #2E86AB);
+    }
+    #results {
+      background: #eef7ee;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .logo-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .logo-container img {
+      max-width: 150px;
+      display: block;
+      margin: auto;
+    }
+    .tagline {
+      text-align: center;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-container">
+      <img src="https://i.ibb.co/kssr9z1s/your-logo.png" alt="SteadyStep Lending Logo" id="companyLogo">
+    </div>
+    <div class="tagline">Steady Support for Life’s Moments</div>
+
+    <h2>SteadyStep Lending Loan Application Form</h2>
+
+    <form>
+      <p><strong>Full Name</strong><br>
+      <input type="text" placeholder="Your full name" required></p>
+
+      <p><strong>Workplace</strong><br>
+      <input type="text" placeholder="Your workplace" required></p>
+
+      <p><strong>Address</strong><br>
+      <input type="text" placeholder="Your address" required></p>
+
+      <p><strong>Email Address</strong><br>
+      <input type="email" placeholder="Your email address"></p>
+
+      <p><strong>Phone Number</strong><br>
+      <input type="text" placeholder="Your phone number" required></p>
+
+      <p><strong>Loan Amount</strong><br>
+      <input id="loanAmount" type="number" placeholder="Amount e.g. 25000" required oninput="calculateLoan()"></p>
+
+      <p><strong>Repayment Time</strong><br>
+        <select id="repaymentTerm" required onchange="calculateLoan()">
+          <option value="">Choose...</option>
+          <option value="1">1 Month</option>
+          <option value="2">2 Months</option>
+          <option value="3">3 Months</option>
+        </select>
+      </p>
+
+      <p><strong>Reason for Loan</strong><br>
+      <textarea rows="3" placeholder="Reason for loan"></textarea></p>
+
+      <h3>Guarantor Information</h3>
+      <p><strong>Guarantor Name</strong><br>
+      <input type="text" placeholder="Full name of guarantor" required></p>
+
+      <p><strong>Guarantor Workplace</strong><br>
+      <input type="text" placeholder="Guarantor workplace" required></p>
+
+      <p><strong>Guarantor Phone Number</strong><br>
+      <input type="text" placeholder="Guarantor phone number" required></p>
+
+      <p><strong>Guarantor Email (optional)</strong><br>
+      <input type="email" placeholder="Guarantor email"></p>
+
+      <h3>References / Notes</h3>
+      <p><strong>References or Previous Loan History</strong><br>
+      <textarea rows="3" placeholder="Provide references or prior loan details if any"></textarea></p>
+
+      <p>
+        <input type="checkbox" required> I understand the interest rate depends on the repayment term.
+      </p>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    function calculateLoan() {
+      const amount = document.getElementById('loanAmount').value;
+      const term = document.getElementById('repaymentTerm').value;
+
+      if (!amount || amount <= 0 || !term) {
+        document.getElementById('results').innerHTML = "";
+        return;
+      }
+
+      // Tiered interest — Option B
+      let interestRate = 0;
+      if (term === "1") interestRate = 0.20;
+      if (term === "2") interestRate = 0.25;
+      if (term === "3") interestRate = 0.30;
+
+      const interest = amount * interestRate;
+      const total = Number(amount) + interest;
+      const monthly = (total / Number(term)).toFixed(2);
+
+      document.getElementById('results').innerHTML = `
+        <p><strong>Interest Rate:</strong> ${(interestRate * 100)}%</p>
+        <p><strong>Total to Repay:</strong> $${total.toFixed(2)}</p>
+        <p><strong>Monthly Payment:</strong> $${monthly}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
+
